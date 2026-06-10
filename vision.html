@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Adv. Harshali Chaudhary | Vision 2030 Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F5F2E9;
+            --bg-shade1: #EBE7D9;
+            --bg-shade2: #D1CDC0;
+            --text-primary: #1A1A1A;
+            --text-muted: #545454;
+            --accent-maroon: #800000;
+            --accent-dark: #2C3E50;
+            --accent-white: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-primary);
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-primary);
+        }
+
+        /* ── GAZETTE HEADER ── */
+        .gazette-header { background: var(--accent-white); border-bottom: 3px double var(--text-primary); }
+        .gazette-top-line { height: 4px; background: var(--accent-maroon); }
+        .gazette-inner { max-width: 900px; margin: 0 auto; padding: 0.6rem 1.5rem 0.4rem; text-align: center; }
+        .gazette-rule { border: none; border-top: 2.5px solid var(--text-primary); margin: 0; }
+        .gazette-emblem-row { display: flex; align-items: center; justify-content: center; padding: 0.35rem 0 0.2rem; }
+        .gazette-title-left { font-size: 2.8rem; font-weight: 900; color: var(--text-primary); font-family: serif; letter-spacing: -1px; line-height: 1; flex: 1; text-align: right; padding-right: 0.6rem; }
+        .gazette-emblem-svg { width: 54px; height: 54px; flex-shrink: 0; }
+        .gazette-title-right { font-size: 2.8rem; font-weight: 900; color: var(--text-primary); font-family: serif; letter-spacing: -1px; line-height: 1; flex: 1; text-align: left; padding-left: 0.6rem; }
+        .gazette-subtitle-en { font-family: 'Times New Roman', serif; font-size: 1.4rem; font-style: italic; color: var(--text-primary); letter-spacing: 0.5px; margin-bottom: 0.1rem; }
+        .gazette-weekly { font-size: 0.62rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+        .gazette-authority { font-size: 0.68rem; font-weight: 700; color: var(--text-primary); letter-spacing: 2px; text-transform: uppercase; padding: 0.2rem 0 0.1rem; border-top: 1px solid var(--text-primary); border-bottom: 1px solid var(--text-primary); margin: 0.25rem 0; }
+        .gazette-info-row { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-primary); border-top: 1.5px solid var(--text-primary); padding-top: 0.2rem; margin-top: 0.15rem; }
+        .gazette-info-row span { font-style: italic; }
+        .gazette-bottom-line { height: 4px; background: var(--accent-maroon); }
+
+        /* ── NAVBAR ── */
+        .navbar { width: 100%; background: var(--accent-white); box-shadow: 0 4px 20px rgba(0,0,0,0.07); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--accent-maroon); }
+        .nav-container { max-width: 1280px; margin: 0 auto; padding: 0.9rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-weight: 700; font-size: 0.95rem; background: var(--bg-shade1); padding: 6px 16px; border-radius: 40px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; color: var(--text-primary); }
+        .mayor-badge { background: var(--accent-maroon); font-size: 0.65rem; font-weight: 600; padding: 3px 10px; border-radius: 30px; color: var(--accent-white); white-space: nowrap; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; font-weight: 500; color: var(--text-primary); transition: 0.2s; font-size: 0.95rem; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-maroon); border-bottom: 2px solid var(--accent-maroon); padding-bottom: 4px; }
+        .lang-toggle { background: var(--accent-maroon); color: var(--accent-white); border: none; border-radius: 40px; padding: 6px 16px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.75rem; cursor: pointer; margin-left: 1rem; white-space: nowrap; transition: 0.2s; }
+        .lang-toggle:hover { background: #600000; transform: scale(1.02); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-primary); }
+
+        @media (max-width: 820px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; align-items: center; gap: 1rem; padding: 1rem 0; background: white; border-radius: 28px; margin-top: 12px; }
+            .nav-links.show { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .nav-container { padding: 0.8rem 1.2rem; }
+            .lang-toggle { margin-left: auto; margin-right: 10px; padding: 6px 14px; font-size: 0.75rem; }
+            .gazette-title-left, .gazette-title-right { font-size: 1.8rem; }
+            .gazette-subtitle-en { font-size: 1rem; }
+        }
+
+        /* ── HERO ── */
+        .hero-vision { width: 100%; background: linear-gradient(135deg, var(--accent-dark) 0%, #1a2a38 100%); position: relative; padding: 3rem 2rem; text-align: center; border-bottom: 5px solid var(--accent-maroon); }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+        .hero-content h1 { font-size: 3rem; font-weight: 800; color: var(--accent-white); margin-bottom: 0.75rem; }
+        .hero-content p { font-size: 1.25rem; font-weight: 500; color: var(--bg-shade1); margin-top: 0.5rem; }
+
+        @media (max-width: 700px) {
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content p { font-size: 1rem; }
+            .hero-vision { padding: 2rem 1rem; }
+        }
+
+        /* ── MAIN CONTENT ── */
+        .roadmap-section { width: 100%; max-width: 1200px; margin: 2rem auto 3rem; padding: 0 1.5rem; }
+        .section-title { font-size: 1.8rem; font-weight: 700; margin: 2rem 0 1.5rem; color: var(--accent-dark); border-left: 6px solid var(--accent-maroon); padding-left: 1rem; }
+
+        /* ── SCROLLING ROAD TRACK ── */
+        .road-scroll-outer {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: visible;
+            padding-bottom: 1rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-maroon) var(--bg-shade1);
+        }
+        .road-scroll-outer::-webkit-scrollbar { height: 6px; }
+        .road-scroll-outer::-webkit-scrollbar-track { background: var(--bg-shade1); border-radius: 10px; }
+        .road-scroll-outer::-webkit-scrollbar-thumb { background: var(--accent-maroon); border-radius: 10px; }
+
+        .road-canvas {
+            position: relative;
+            width: 2400px;
+            height: 560px;
+        }
+        .road-canvas svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* ── MILESTONE CARDS ON ROAD ── */
+        .milestone-anchor {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: all;
+        }
+        .milestone-card {
+            background: var(--accent-white);
+            border-radius: 20px;
+            padding: 1rem 1.1rem;
+            width: 190px;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.18);
+            border-top: 4px solid var(--accent-maroon);
+            transition: transform 0.2s;
+        }
+        .milestone-card:hover { transform: translateY(-5px); }
+        .milestone-num {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--accent-maroon);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        .milestone-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            line-height: 1.3;
+            margin-bottom: 0.4rem;
+        }
+        .milestone-desc {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .milestone-year {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: var(--bg-shade1);
+            color: var(--accent-maroon);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 30px;
+        }
+
+        /* ── STRATEGY CONTENT BLOCKS ── */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        @media (max-width: 720px) { .strategy-grid { grid-template-columns: 1fr; } }
+
+        .strategy-block {
+            background: var(--accent-white);
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            border-left: 5px solid var(--accent-maroon);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        }
+        .strategy-block-num {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-maroon);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .strategy-block h3 {
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+        .strategy-block p {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        /* ── INFRA PILLARS ── */
+        .infra-section {
+            background: var(--accent-dark);
+            border-radius: 36px;
+            padding: 2.5rem 2rem;
+            margin: 2.5rem 0;
+            color: var(--accent-white);
+        }
+        .infra-section h3 {
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-white);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent-maroon);
+            padding-bottom: 0.8rem;
+        }
+        .infra-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .infra-pillar {
+            background: rgba(255,255,255,0.07);
+            border-radius: 20px;
+            padding: 1.4rem 1.2rem;
+            border-top: 3px solid var(--accent-maroon);
+            transition: background 0.2s;
+        }
+        .infra-pillar:hover { background: rgba(255,255,255,0.12); }
+        .infra-pillar-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+        .infra-pillar h4 { font-family: 'Courier Prime', monospace; font-size: 1rem; font-weight: 700; color: var(--accent-white); margin-bottom: 0.5rem; }
+        .infra-pillar p { font-family: 'Courier Prime', monospace; font-size: 0.82rem; color: var(--bg-shade2); line-height: 1.6; }
+
+        /* ── VISION STATEMENT ── */
+        .vision-statement {
+            background: var(--accent-white);
+            padding: 2rem 2.5rem;
+            border-radius: 36px;
+            margin: 2rem 0;
+            text-align: center;
+            border-left: 8px solid var(--accent-maroon);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+        }
+        .vision-statement h3 { font-family: 'Courier Prime', monospace; font-size: 1.5rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 0.75rem; }
+        .vision-statement p { font-family: 'Courier Prime', monospace; font-size: 1rem; line-height: 1.7; color: var(--text-muted); max-width: 800px; margin: 0 auto; font-style: italic; }
+
+        /* ── STATS ── */
+        .stats-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0; }
+        .stat-item { background: var(--accent-white); padding: 1.2rem 2rem; border-radius: 32px; text-align: center; flex: 1; min-width: 150px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); border-bottom: 3px solid var(--accent-maroon); }
+        .stat-number { font-size: 2.4rem; font-weight: 800; color: var(--accent-maroon); }
+        .stat-item p { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+        /* ── SCROLL HINT ── */
+        .scroll-hint {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+        .scroll-hint span { font-size: 1rem; }
+
+        /* ── FOOTER ── */
+        footer { background: var(--accent-dark); color: var(--bg-shade1); width: 100%; margin-top: 3rem; padding: 2rem 1rem 1rem; }
+        .footer-content { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+        .footer-section h4 { font-weight: 600; margin-bottom: 0.6rem; color: var(--accent-white); }
+        .footer-section a { color: #e8c4a0; text-decoration: none; }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; font-size: 0.8rem; border-top: 1px solid #3a4b5a; margin-top: 1rem; color: var(--bg-shade2); }
+
+        /* ── WHATSAPP ── */
+        .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25D366; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 99; }
+        .tooltip { position: absolute; right: 70px; background: var(--accent-dark); color: white; font-size: 12px; padding: 5px 12px; border-radius: 30px; white-space: nowrap; opacity: 0; pointer-events: none; transition: 0.2s; }
+        .whatsapp-float:hover .tooltip { opacity: 1; }
+
+        /* ── LANG ── */
+        [data-lang="mr"] .english-only { display: none; }
+        [data-lang="en"] .marathi-only { display: none; }
+    </style>
+</head>
+<body data-lang="mr">
+
+<!-- ══ GAZETTE HEADER ══ -->
+<header class="gazette-header" style="width:100%;">
+    <div class="gazette-top-line"></div>
+    <div class="gazette-inner">
+        <div class="gazette-emblem-row">
+            <div class="gazette-title-left">
+                <span class="marathi-only">अ‍ॅड. हर्षली</span>
+                <span class="english-only">Adv. Harshali</span>
+            </div>
+            <svg class="gazette-emblem-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Emblem">
+                <rect x="20" y="88" width="60" height="6" rx="2" fill="#1A1A1A"/>
+                <rect x="43" y="28" width="14" height="62" rx="2" fill="#1A1A1A"/>
+                <ellipse cx="50" cy="28" rx="18" ry="5" fill="#1A1A1A"/>
+                <path d="M32 28 Q28 20 35 16 Q42 12 50 14 Q58 12 65 16 Q72 20 68 28" fill="none" stroke="#1A1A1A" stroke-width="2.5"/>
+                <circle cx="50" cy="14" r="9" fill="none" stroke="#800000" stroke-width="2"/>
+                <line x1="50" y1="5" x2="50" y2="23" stroke="#800000" stroke-width="1"/>
+                <line x1="41" y1="14" x2="59" y2="14" stroke="#800000" stroke-width="1"/>
+                <line x1="43.6" y1="7.6" x2="56.4" y2="20.4" stroke="#800000" stroke-width="1"/>
+                <line x1="56.4" y1="7.6" x2="43.6" y2="20.4" stroke="#800000" stroke-width="1"/>
+                <circle cx="50" cy="5" r="3" fill="#800000"/>
+                <rect x="41" y="50" width="18" height="2" rx="1" fill="#545454"/>
+                <rect x="41" y="60" width="18" height="2" rx="1" fill="#545454"/>
+                <rect x="41" y="70" width="18" height="2" rx="1" fill="#545454"/>
+            </svg>
+            <div class="gazette-title-right">
+                <span class="marathi-only">चौधरी | केडीएमसी</span>
+                <span class="english-only">Chaudhary | KDMC</span>
+            </div>
+        </div>
+        <hr class="gazette-rule">
+        <div class="gazette-subtitle-en">
+            <span class="english-only">The Official Portal of Mayor, Kalyan-Dombivli</span>
+            <span class="marathi-only">महापौर, कल्याण-डोंबिवली — अधिकृत पोर्टल</span>
+        </div>
+        <div class="gazette-weekly">विकास • Development • प्रशासन • Governance</div>
+        <div class="gazette-authority english-only">PUBLISHED BY AUTHORITY OF KDMC</div>
+        <div class="gazette-authority marathi-only">केडीएमसी प्राधिकाराने प्रकाशित</div>
+        <div class="gazette-info-row">
+            <span class="english-only">No. 1] &nbsp; Kalyan West, Saturday, 2026 (KDMC)</span>
+            <span class="marathi-only">क्र. १] &nbsp; कल्याण पश्चिम, शनिवार, २०२६ (केडीएमसी)</span>
+            <span class="english-only">MAYOR, KDMC — KALYAN-DOMBIVLI MUNICIPAL CORPORATION</span>
+            <span class="marathi-only">महापौर, केडीएमसी — कल्याण-डोंबिवली महानगरपालिका</span>
+        </div>
+    </div>
+    <div class="gazette-bottom-line"></div>
+</header>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <span class="english-only">Adv. Harshali V. Chaudhary</span>
+            <span class="marathi-only">अ‍ॅड. हर्षली व्ही. चौधरी</span>
+            <span class="mayor-badge english-only">Mayor, KDMC</span>
+            <span class="mayor-badge marathi-only">महापौर, केडीएमसी</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="english-only">Development</a><a href="index.html" class="marathi-only">विकास</a></li>
+            <li><a href="about.html" class="english-only">About & Updates</a><a href="about.html" class="marathi-only">माहिती व अपडेट्स</a></li>
+            <li><a href="vision.html" class="active english-only">Vision 2030</a><a href="vision.html" class="active marathi-only">व्हिजन २०३०</a></li>
+        </ul>
+        <button class="lang-toggle" id="langToggleBtn">English / मराठी</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero-vision">
+    <div class="hero-content">
+        <h1 class="english-only">Future Vision & Roadmap 2030</h1>
+        <h1 class="marathi-only">भविष्यातील दृष्टीकोन आणि रोडमॅप २०३०</h1>
+        <p class="english-only">Building a Better Tomorrow for Kalyan-Dombivli Citizens</p>
+        <p class="marathi-only">कल्याण-डोंबिवलीच्या नागरिकांसाठी उज्ज्वल उद्या</p>
+    </div>
+</section>
+
+<!-- ══ MAIN ══ -->
+<div class="roadmap-section">
+
+    <h2 class="section-title english-only">Strategic Roadmap 2026–2030</h2>
+    <h2 class="section-title marathi-only">रणनीतिक रोडमॅप २०२६–२०३०</h2>
+
+    <!-- SCROLL HINT -->
+    <div class="scroll-hint">
+        <span>←</span>
+        <span class="english-only">Scroll to explore the full roadmap</span>
+        <span class="marathi-only">संपूर्ण रोडमॅप पाहण्यासाठी स्क्रोल करा</span>
+        <span>→</span>
+    </div>
+
+    <!-- SCROLLABLE ROAD -->
+    <div class="road-scroll-outer">
+        <div class="road-canvas" id="roadCanvas">
+            <svg viewBox="0 0 2400 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <defs>
+                    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="rgba(0,0,0,0.18)"/>
+                    </filter>
+                </defs>
+                <!-- Road shadow -->
+                <path d="M0,420 C100,440 220,435 340,405 C460,375 510,330 580,295 C650,260 720,245 810,250 C900,255 960,285 1040,305 C1120,325 1200,330 1290,305 C1380,280 1440,240 1530,215 C1610,192 1700,185 1800,195 C1890,205 1960,235 2060,248 C2160,260 2280,252 2400,240"
+                      fill="none" stroke="rgba(0,0,0,0.13)" stroke-width="90" stroke-linecap="round"/>
+                <!-- Road surface -->
+                <path d="M0,420 C100,440 220,435 340,405 C460,375 510,330 580,295 C650,260 720,245 810,250 C900,255 960,285 1040,305 C1120,325 1200,330 1290,305 C1380,280 1440,240 1530,215 C1610,192 1700,185 1800,195 C1890,205 1960,235 2060,248 C2160,260 2280,252 2400,240"
+                      fill="none" stroke="#2C3E50" stroke-width="76" stroke-linecap="round"/>
+                <!-- Road edge lines -->
+                <path d="M0,382 C100,402 220,397 340,367 C460,337 510,292 580,257 C650,222 720,207 810,212 C900,217 960,247 1040,267 C1120,287 1200,292 1290,267 C1380,242 1440,202 1530,177 C1610,154 1700,147 1800,157 C1890,167 1960,197 2060,210 C2160,222 2280,214 2400,202"
+                      fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                <path d="M0,458 C100,478 220,473 340,443 C460,413 510,368 580,333 C650,298 720,283 810,288 C900,293 960,323 1040,343 C1120,363 1200,368 1290,343 C1380,318 1440,278 1530,253 C1610,230 1700,223 1800,233 C1890,243 1960,273 2060,286 C2160,298 2280,290 2400,278"
+                      fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                <!-- Dashed centre line -->
+                <path d="M0,420 C100,440 220,435 340,405 C460,375 510,330 580,295 C650,260 720,245 810,250 C900,255 960,285 1040,305 C1120,325 1200,330 1290,305 C1380,280 1440,240 1530,215 C1610,192 1700,185 1800,195 C1890,205 1960,235 2060,248 C2160,260 2280,252 2400,240"
+                      fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-dasharray="28 20" stroke-linecap="round"/>
+
+                <!-- Milestone stems & dots -->
+                <!-- 1: x=160, road≈430 → card above -->
+                <line x1="160" y1="393" x2="160" y2="210" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="160" cy="397" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="160" cy="397" r="5" fill="#F5F2E9"/>
+
+                <!-- 2: x=370, road≈400 → card below -->
+                <line x1="370" y1="408" x2="370" y2="480" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="370" cy="404" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="370" cy="404" r="5" fill="#F5F2E9"/>
+
+                <!-- 3: x=580, road≈295 → card above -->
+                <line x1="580" y1="257" x2="580" y2="110" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="580" cy="261" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="580" cy="261" r="5" fill="#F5F2E9"/>
+
+                <!-- 4: x=810, road≈250 → card below -->
+                <line x1="810" y1="288" x2="810" y2="390" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="810" cy="284" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="810" cy="284" r="5" fill="#F5F2E9"/>
+
+                <!-- 5: x=1040, road≈305 → card above -->
+                <line x1="1040" y1="267" x2="1040" y2="110" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="1040" cy="271" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="1040" cy="271" r="5" fill="#F5F2E9"/>
+
+                <!-- 6: x=1290, road≈305 → card below -->
+                <line x1="1290" y1="343" x2="1290" y2="460" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="1290" cy="339" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="1290" cy="339" r="5" fill="#F5F2E9"/>
+
+                <!-- 7: x=1530, road≈215 → card above -->
+                <line x1="1530" y1="177" x2="1530" y2="80" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="1530" cy="181" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="1530" cy="181" r="5" fill="#F5F2E9"/>
+
+                <!-- 8: x=1800, road≈195 → card below -->
+                <line x1="1800" y1="233" x2="1800" y2="360" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="1800" cy="229" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="1800" cy="229" r="5" fill="#F5F2E9"/>
+
+                <!-- 9: x=2060, road≈248 → card above -->
+                <line x1="2060" y1="210" x2="2060" y2="90" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="2060" cy="214" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="2060" cy="214" r="5" fill="#F5F2E9"/>
+
+                <!-- 10: x=2300, road≈242 → card below -->
+                <line x1="2300" y1="276" x2="2300" y2="400" stroke="#800000" stroke-width="2.5"/>
+                <circle cx="2300" cy="272" r="11" fill="#800000" filter="url(#sh)"/>
+                <circle cx="2300" cy="272" r="5" fill="#F5F2E9"/>
+
+                <!-- Year labels on road -->
+                <text x="80" y="428" font-family="Inter" font-size="13" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">2026</text>
+                <text x="580" y="300" font-family="Inter" font-size="13" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">2027</text>
+                <text x="1040" y="310" font-family="Inter" font-size="13" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">2028</text>
+                <text x="1530" y="222" font-family="Inter" font-size="13" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">2029</text>
+                <text x="2060" y="255" font-family="Inter" font-size="13" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">2030</text>
+            </svg>
+
+            <!-- MILESTONE CARDS -->
+            <!-- 1 above: left=160, top≈210 → card centre at top=210 -->
+            <div class="milestone-anchor" style="left:160px;top:160px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">01 · 2026</div>
+                    <div class="milestone-label english-only">Strategic Pillars</div>
+                    <div class="milestone-label marathi-only">रणनीतिक स्तंभ</div>
+                    <div class="milestone-desc english-only">Anchored in sustainable growth & equitable development principles.</div>
+                    <div class="milestone-desc marathi-only">शाश्वत वाढ आणि न्याय्य विकास तत्त्वांवर आधारित.</div>
+                    <span class="milestone-year">Foundation</span>
+                </div>
+            </div>
+
+            <!-- 2 below: left=370, top≈480 → card centre -->
+            <div class="milestone-anchor" style="left:370px;top:510px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">02 · 2026</div>
+                    <div class="milestone-label english-only">Infrastructure Cornerstone</div>
+                    <div class="milestone-label marathi-only">पायाभूत आधारशिला</div>
+                    <div class="milestone-desc english-only">Resilient transit, healthcare & safety networks for all residents.</div>
+                    <div class="milestone-desc marathi-only">सर्व रहिवाशांसाठी मजबूत वाहतूक, आरोग्य व सुरक्षा जाळे.</div>
+                    <span class="milestone-year">Phase 1</span>
+                </div>
+            </div>
+
+            <!-- 3 above: left=580, top≈110 -->
+            <div class="milestone-anchor" style="left:580px;top:88px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">03 · 2027</div>
+                    <div class="milestone-label english-only">Strategic Foresight</div>
+                    <div class="milestone-label marathi-only">रणनीतिक दूरदृष्टी</div>
+                    <div class="milestone-desc english-only">Vibrant economic ecosystem, local industries & quality employment.</div>
+                    <div class="milestone-desc marathi-only">स्थानिक उद्योग व उच्च-दर्जाच्या रोजगाराला चालना.</div>
+                    <span class="milestone-year">Economic Push</span>
+                </div>
+            </div>
+
+            <!-- 4 below: left=810, top≈390 -->
+            <div class="milestone-anchor" style="left:810px;top:420px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">04 · 2027</div>
+                    <div class="milestone-label english-only">Urban Connectivity</div>
+                    <div class="milestone-label marathi-only">शहरी कनेक्टिव्हिटी</div>
+                    <div class="milestone-desc english-only">Expanding arterial network for seamless movement & economic vitality.</div>
+                    <div class="milestone-desc marathi-only">सर्व जिल्ह्यांमध्ये निर्बाध हालचाल व आर्थिक चैतन्यासाठी रस्ते विस्तार.</div>
+                    <span class="milestone-year">Roads & Transit</span>
+                </div>
+            </div>
+
+            <!-- 5 above: left=1040, top≈110 -->
+            <div class="milestone-anchor" style="left:1040px;top:88px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">05 · 2028</div>
+                    <div class="milestone-label english-only">Resilient Infrastructure</div>
+                    <div class="milestone-label marathi-only">लवचिक पायाभूत सुविधा</div>
+                    <div class="milestone-desc english-only">Climate-resilient structures protecting citizens & supporting long-term growth.</div>
+                    <div class="milestone-desc marathi-only">हवामान-अनुकूल संरचना नागरिकांचे संरक्षण व दीर्घकालीन वाढ.</div>
+                    <span class="milestone-year">Climate Ready</span>
+                </div>
+            </div>
+
+            <!-- 6 below: left=1290, top≈460 -->
+            <div class="milestone-anchor" style="left:1290px;top:490px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">06 · 2028</div>
+                    <div class="milestone-label english-only">Smart City Integration</div>
+                    <div class="milestone-label marathi-only">स्मार्ट सिटी एकात्मता</div>
+                    <div class="milestone-desc english-only">Data-driven solutions to optimize public services & quality of urban life.</div>
+                    <div class="milestone-desc marathi-only">सार्वजनिक सेवा सुधारण्यासाठी डेटा-आधारित उपाय.</div>
+                    <span class="milestone-year">Digital Layer</span>
+                </div>
+            </div>
+
+            <!-- 7 above: left=1530, top≈80 -->
+            <div class="milestone-anchor" style="left:1530px;top:56px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">07 · 2029</div>
+                    <div class="milestone-label english-only">Green & Clean City</div>
+                    <div class="milestone-label marathi-only">हरित व स्वच्छ शहर</div>
+                    <div class="milestone-desc english-only">Solar parks, riverfront revival & zero-waste zone initiatives.</div>
+                    <div class="milestone-desc marathi-only">सौर उद्याने, नदी पुनरुज्जीवन व शून्य-कचरा उपक्रम.</div>
+                    <span class="milestone-year">Eco Mission</span>
+                </div>
+            </div>
+
+            <!-- 8 below: left=1800, top≈360 -->
+            <div class="milestone-anchor" style="left:1800px;top:390px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">08 · 2029</div>
+                    <div class="milestone-label english-only">Citizen First Hubs</div>
+                    <div class="milestone-label marathi-only">नागरिक प्रथम केंद्रे</div>
+                    <div class="milestone-desc english-only">One-window civic service centres in every ward for faster redressal.</div>
+                    <div class="milestone-desc marathi-only">प्रत्येक वॉर्डात एकल-खिडकी नागरी सेवा केंद्र.</div>
+                    <span class="milestone-year">Ward Level</span>
+                </div>
+            </div>
+
+            <!-- 9 above: left=2060, top≈90 -->
+            <div class="milestone-anchor" style="left:2060px;top:66px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">09 · 2030</div>
+                    <div class="milestone-label english-only">Digital KDMC 2030</div>
+                    <div class="milestone-label marathi-only">डिजिटल केडीएमसी २०३०</div>
+                    <div class="milestone-desc english-only">AI grievance systems, e-governance & smart command centre live.</div>
+                    <div class="milestone-desc marathi-only">एआय तक्रार, ई-प्रशासन व स्मार्ट कमांड सेंटर सुरू.</div>
+                    <span class="milestone-year">Full Digital</span>
+                </div>
+            </div>
+
+            <!-- 10 below: left=2300, top≈400 -->
+            <div class="milestone-anchor" style="left:2300px;top:430px;">
+                <div class="milestone-card">
+                    <div class="milestone-num">10 · 2030</div>
+                    <div class="milestone-label english-only">Collective Prosperity</div>
+                    <div class="milestone-label marathi-only">सामूहिक समृद्धी</div>
+                    <div class="milestone-desc english-only">Vision 2030 complete — Kalyan-Dombivli as model smart city of Maharashtra.</div>
+                    <div class="milestone-desc marathi-only">व्हिजन २०३० पूर्ण — महाराष्ट्राचे आदर्श स्मार्ट शहर.</div>
+                    <span class="milestone-year">Goal Achieved</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STRATEGY CONTENT BLOCKS -->
+    <div class="strategy-grid" style="margin-top:2.5rem;">
+        <div class="strategy-block">
+            <div class="strategy-block-num english-only">[01] Strategic Pillars</div>
+            <div class="strategy-block-num marathi-only">[०१] रणनीतिक स्तंभ</div>
+            <h3 class="english-only">Sustainable Growth & Equity</h3>
+            <h3 class="marathi-only">शाश्वत वाढ आणि समानता</h3>
+            <p class="english-only">Our strategic roadmap is anchored in the principles of sustainable growth and equitable development. We are committed to transforming Kalyan-Dombivli into a model of modern urban governance that respects our cultural heritage while embracing technological innovation.</p>
+            <p class="marathi-only">आमचा रणनीतिक रोडमॅप शाश्वत वाढ आणि न्याय्य विकासाच्या तत्त्वांवर आधारित आहे. आम्ही आमचा सांस्कृतिक वारसा जपत तंत्रज्ञान स्वीकारून कल्याण-डोंबिवलीला आधुनिक नागरी प्रशासनाचा आदर्श बनवण्यास वचनबद्ध आहोत.</p>
+        </div>
+        <div class="strategy-block">
+            <div class="strategy-block-num english-only">[02] Infrastructure Cornerstone</div>
+            <div class="strategy-block-num marathi-only">[०२] पायाभूत आधारशिला</div>
+            <h3 class="english-only">The Foundation of Our Future</h3>
+            <h3 class="marathi-only">आमच्या भविष्याचा आधार</h3>
+            <p class="english-only">Infrastructure evolution will be the cornerstone of our future. By prioritizing resilient public transit, advanced healthcare facilities, and enhanced safety networks, we ensure that every resident of KDMC has access to the resources needed for a thriving life.</p>
+            <p class="marathi-only">पायाभूत सुविधांचा विकास आमच्या भविष्याचा आधारस्तंभ असेल. मजबूत सार्वजनिक वाहतूक, प्रगत आरोग्यसेवा आणि सुरक्षा जाळे यांना प्राधान्य देऊन आम्ही सुनिश्चित करतो की केडीएमसीच्या प्रत्येक रहिवाशाला भरभराटीसाठी आवश्यक संसाधने मिळतील.</p>
+        </div>
+        <div class="strategy-block">
+            <div class="strategy-block-num english-only">[03] Strategic Foresight</div>
+            <div class="strategy-block-num marathi-only">[०३] रणनीतिक दूरदृष्टी</div>
+            <h3 class="english-only">Economic Vision for 2030</h3>
+            <h3 class="marathi-only">२०३० साठी आर्थिक दृष्टीकोन</h3>
+            <p class="english-only">Looking ahead, we will focus on fostering a vibrant economic ecosystem that empowers local industries and creates high-quality employment opportunities. Our vision for 2030 is one of strategic foresight and collective prosperity.</p>
+            <p class="marathi-only">पुढे पाहताना, आम्ही स्थानिक उद्योगांना सक्षम करणारी आणि उच्च-दर्जाच्या रोजगार संधी निर्माण करणारी चैतन्यशील आर्थिक परिसंस्था विकसित करण्यावर लक्ष केंद्रित करू. २०३० साठी आमची दृष्टी रणनीतिक दूरदर्शीपणाची आणि सामूहिक समृद्धीची आहे.</p>
+        </div>
+        <div class="strategy-block">
+            <div class="strategy-block-num english-only">[04] Infrastructure Evolution</div>
+            <div class="strategy-block-num marathi-only">[०४] पायाभूत उत्क्रांती</div>
+            <h3 class="english-only">Urban Connectivity</h3>
+            <h3 class="marathi-only">शहरी कनेक्टिव्हिटी</h3>
+            <p class="english-only">Expanding the arterial network to ensure seamless movement and economic vitality across all districts. Investing in climate-resilient structures that protect our citizens and support long-term sustainable growth. Implementing data-driven solutions to optimize public services and enhance the quality of urban life.</p>
+            <p class="marathi-only">सर्व जिल्ह्यांमध्ये निर्बाध हालचाल आणि आर्थिक चैतन्य सुनिश्चित करण्यासाठी धमनी जाळे विस्तारणे. हवामान-लवचिक संरचनांमध्ये गुंतवणूक. सार्वजनिक सेवा अनुकूल करण्यासाठी डेटा-चालित उपाय अंमलात आणणे.</p>
+        </div>
+    </div>
+
+    <!-- INFRA PILLARS DARK BLOCK -->
+    <div class="infra-section">
+        <h3 class="english-only">Infrastructure Evolution · Smart City Integration</h3>
+        <h3 class="marathi-only">पायाभूत उत्क्रांती · स्मार्ट सिटी एकात्मता</h3>
+        <div class="infra-pillars">
+            <div class="infra-pillar">
+                <div class="infra-pillar-icon">🛣️</div>
+                <h4 class="english-only">Urban Connectivity</h4>
+                <h4 class="marathi-only">शहरी कनेक्टिव्हिटी</h4>
+                <p class="english-only">Expanding the arterial network to ensure seamless movement and economic vitality across all districts.</p>
+                <p class="marathi-only">सर्व जिल्ह्यांमध्ये निर्बाध हालचाल आणि आर्थिक चैतन्यासाठी धमनी जाळे विस्तार.</p>
+            </div>
+            <div class="infra-pillar">
+                <div class="infra-pillar-icon">🏗️</div>
+                <h4 class="english-only">Resilient Infrastructure</h4>
+                <h4 class="marathi-only">लवचिक पायाभूत सुविधा</h4>
+                <p class="english-only">Investing in climate-resilient structures that protect our citizens and support long-term sustainable growth.</p>
+                <p class="marathi-only">हवामान-लवचिक संरचनांमध्ये गुंतवणूक, दीर्घकालीन शाश्वत वाढीसाठी.</p>
+            </div>
+            <div class="infra-pillar">
+                <div class="infra-pillar-icon">📡</div>
+                <h4 class="english-only">Smart City Integration</h4>
+                <h4 class="marathi-only">स्मार्ट सिटी एकात्मता</h4>
+                <p class="english-only">Implementing data-driven solutions to optimize public services and enhance the quality of urban life.</p>
+                <p class="marathi-only">सार्वजनिक सेवा अनुकूल करण्यासाठी आणि शहरी जीवनाचा दर्जा वाढवण्यासाठी डेटा-चालित उपाय.</p>
+            </div>
+            <div class="infra-pillar">
+                <div class="infra-pillar-icon">🌿</div>
+                <h4 class="english-only">Eco Sustainability</h4>
+                <h4 class="marathi-only">पर्यावरण टिकाव</h4>
+                <p class="english-only">Solar parks, riverfront revival, zero-waste zones and green corridors across Kalyan-Dombivli.</p>
+                <p class="marathi-only">सौर उद्याने, नदी पुनरुज्जीवन, शून्य-कचरा क्षेत्र आणि हरित मार्ग.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISION STATEMENT -->
+    <div class="vision-statement">
+        <h3 class="english-only">Vision Statement 2030</h3>
+        <h3 class="marathi-only">दृष्टी विधान २०३०</h3>
+        <p class="english-only">"Our goal is to transform Kalyan-Dombivli into a clean, green, digitally empowered, and infrastructure-ready smart city with citizen-first governance — anchored in strategic foresight and collective prosperity."</p>
+        <p class="marathi-only">"आमचे उद्दिष्ट कल्याण-डोंबिवलीचे स्वच्छ, हरित, डिजिटली सक्षम आणि पायाभूत सुविधांनी सज्ज स्मार्ट शहरात रूपांतर करणे — रणनीतिक दूरदर्शीपणा आणि सामूहिक समृद्धीवर आधारित."</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-cards">
+        <div class="stat-item"><div class="stat-number" id="plannedProjects">0</div><p class="english-only">Planned Projects</p><p class="marathi-only">नियोजित प्रकल्प</p></div>
+        <div class="stat-item"><div class="stat-number" id="impactedCitizens">0</div><p class="english-only">Citizens Impacted</p><p class="marathi-only">लाभार्थी नागरिक</p></div>
+        <div class="stat-item"><div class="stat-number" id="budgetAlloc">0</div><p class="english-only">Budget (Cr)</p><p class="marathi-only">अंदाजपत्रक (कोटी)</p></div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4 class="english-only">Adv. Harshali Vijay Chaudhary</h4>
+            <h4 class="marathi-only">अ‍ॅड. हर्षली विजय चौधरी</h4>
+            <p class="english-only">Mayor, Kalyan-Dombivli Municipal Corporation</p>
+            <p class="marathi-only">महापौर, कल्याण-डोंबिवली महानगरपालिका</p>
+        </div>
+        <div class="footer-section">
+            <h4 class="english-only">Vision 2030</h4>
+            <h4 class="marathi-only">व्हिजन २०३०</h4>
+            <p class="english-only">Transparent Governance • Sustainable Development • Citizen First</p>
+            <p class="marathi-only">पारदर्शी प्रशासन • शाश्वत विकास • नागरिक प्रथम</p>
+        </div>
+        <div class="footer-section">
+            <h4 class="english-only">Quick Links</h4>
+            <h4 class="marathi-only">द्रुत दुवे</h4>
+            <a href="index.html" class="english-only" style="display:block;margin:0.3rem 0;">Development Works</a>
+            <a href="index.html" class="marathi-only" style="display:block;margin:0.3rem 0;">विकासकामे</a>
+            <a href="about.html" class="english-only" style="display:block;margin:0.3rem 0;">About & Updates</a>
+            <a href="about.html" class="marathi-only" style="display:block;margin:0.3rem 0;">माहिती व अपडेट्स</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Adv. Harshali Vijay Chaudhary | Mayor, KDMC</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/919819930933?text=Hello%20I%20want%20to%20report%20a%20civic%20issue" class="whatsapp-float" target="_blank">
+    &#9742;
+    <span class="tooltip english-only">Report Civic Complaint</span>
+    <span class="tooltip marathi-only">नागरी तक्रार नोंदवा</span>
+</a>
+
+<script>
+    const toggleBtn = document.getElementById('langToggleBtn');
+    let currentLang = 'mr';
+
+    function setLanguage(lang) {
+        document.body.setAttribute('data-lang', lang);
+        currentLang = lang;
+        localStorage.setItem('visionLang', lang);
+        toggleBtn.innerText = lang === 'mr' ? 'English / मराठी' : 'मराठी / English';
+    }
+
+    toggleBtn.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'mr' : 'en'));
+
+    const saved = localStorage.getItem('visionLang');
+    setLanguage((saved === 'en' || saved === 'mr') ? saved : 'mr');
+
+    function animateCounter(id, target, suffix = '') {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let current = 0;
+        const step = Math.ceil(target / 50);
+        const interval = setInterval(() => {
+            current += step;
+            if (current >= target) { el.innerText = target + suffix; clearInterval(interval); }
+            else { el.innerText = current + suffix; }
+        }, 20);
+    }
+    animateCounter('plannedProjects', 78, '+');
+    animateCounter('impactedCitizens', 12, 'L+');
+    animateCounter('budgetAlloc', 1850, '+');
+
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () =>
+        document.getElementById('navLinks').classList.toggle('show'));
+</script>
+</body>
+</html>

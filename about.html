@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Adv. Harshali Chaudhary | About & Updates | माहिती व अपडेट्स</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F5F2E9;
+            --bg-shade1: #EBE7D9;
+            --bg-shade2: #D1CDC0;
+            --text-primary: #1A1A1A;
+            --text-muted: #545454;
+            --accent-maroon: #800000;
+            --accent-dark: #2C3E50;
+            --accent-white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* ── GAZETTE HEADER ── */
+        .gazette-header {
+            background: var(--accent-white);
+            border-bottom: 3px double var(--text-primary);
+            padding: 0;
+        }
+        .gazette-top-line { height: 4px; background: var(--accent-maroon); }
+        .gazette-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0.6rem 1.5rem 0.4rem;
+            text-align: center;
+        }
+        .gazette-rule { border: none; border-top: 2.5px solid var(--text-primary); margin: 0; }
+        .gazette-emblem-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem 0 0.2rem;
+        }
+        .gazette-title-left {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            font-family: serif;
+            letter-spacing: -1px;
+            line-height: 1;
+            flex: 1;
+            text-align: right;
+            padding-right: 0.6rem;
+        }
+        .gazette-emblem-svg { width: 54px; height: 54px; flex-shrink: 0; }
+        .gazette-title-right {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            font-family: serif;
+            letter-spacing: -1px;
+            line-height: 1;
+            flex: 1;
+            text-align: left;
+            padding-left: 0.6rem;
+        }
+        .gazette-subtitle-en {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.1rem;
+        }
+        .gazette-weekly { font-size: 0.62rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+        .gazette-authority {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.2rem 0 0.1rem;
+            border-top: 1px solid var(--text-primary);
+            border-bottom: 1px solid var(--text-primary);
+            margin: 0.25rem 0;
+        }
+        .gazette-info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.65rem;
+            color: var(--text-primary);
+            border-top: 1.5px solid var(--text-primary);
+            padding-top: 0.2rem;
+            margin-top: 0.15rem;
+        }
+        .gazette-info-row span { font-style: italic; }
+        .gazette-bottom-line { height: 4px; background: var(--accent-maroon); }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: var(--accent-white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent-maroon);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: var(--bg-shade1);
+            padding: 6px 16px;
+            border-radius: 40px;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            flex-wrap: wrap;
+            color: var(--text-primary);
+        }
+        .mayor-badge {
+            background: var(--accent-maroon);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 30px;
+            color: var(--accent-white);
+            white-space: nowrap;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-maroon);
+            border-bottom: 2px solid var(--accent-maroon);
+            padding-bottom: 4px;
+        }
+        .lang-toggle {
+            background: var(--accent-maroon);
+            color: var(--accent-white);
+            border: none;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .lang-toggle:hover { background: #600000; transform: scale(1.02); }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none; width: 100%; flex-direction: column;
+                align-items: center; gap: 1rem; padding: 1.2rem 0;
+                background: white; border-radius: 28px; margin-top: 12px;
+            }
+            .nav-links.show { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .nav-container { padding: 0.8rem 1rem; }
+            .lang-toggle { margin-left: auto; margin-right: 8px; padding: 5px 12px; font-size: 0.7rem; }
+            .logo { font-size: 0.85rem; padding: 4px 12px; }
+        }
+
+        /* ── HERO ── */
+        .hero-small {
+            background: linear-gradient(135deg, var(--accent-dark) 0%, #1a2a38 100%);
+            position: relative;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-maroon);
+        }
+        .hero-content { position: relative; max-width: 800px; margin: 0 auto; }
+        .portrait-circle {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 1.2rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent-maroon);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background: var(--bg-shade2);
+        }
+        .portrait-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-content h1 { font-size: 1.8rem; color: var(--accent-white); margin-bottom: 0.5rem; font-weight: 700; }
+        .hero-content p { font-size: 0.95rem; color: var(--bg-shade1); margin-bottom: 0.3rem; }
+        .party { font-weight: 600; color: #e8c4a0; }
+
+        /* ── LAYOUT ── */
+        .container { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem; }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin: 2rem 0 1.2rem;
+            border-left: 6px solid var(--accent-maroon);
+            padding-left: 1rem;
+        }
+
+        /* ── BIOGRAPHY SECTION (image left, text right) ── */
+        .bio-section {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 0;
+            background: var(--accent-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2.5rem;
+            border-top: 4px solid var(--accent-maroon);
+        }
+        .bio-photo-side {
+            position: relative;
+            background: var(--bg-shade1);
+            min-height: 460px;
+            overflow: hidden;
+        }
+        .bio-photo-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+        .bio-photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(44,62,80,0.85) 0%, transparent 60%);
+            padding: 1.2rem;
+        }
+        .bio-photo-label {
+            color: var(--accent-white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        .bio-text-side {
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--accent-white);
+        }
+        .bio-heading {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+        .bio-heading span {
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-maroon);
+            margin-top: 0.8rem;
+        }
+        .bio-para {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+        .bio-para strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .bio-mission-label {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-maroon);
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .bio-mission-text {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        @media (max-width: 780px) {
+            .bio-section { grid-template-columns: 1fr; }
+            .bio-photo-side { min-height: 280px; }
+            .bio-text-side { padding: 2rem 1.5rem; }
+            .bio-heading { font-size: 1.8rem; }
+        }
+
+        /* ── ABOUT GRID (achievements) ── */
+        .achievements {
+            background: var(--accent-white);
+            padding: 1.5rem;
+            border-radius: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 3px solid var(--accent-maroon);
+            margin-bottom: 2rem;
+        }
+        .achievements h3 { color: var(--accent-maroon); margin-bottom: 1rem; font-size: 1.1rem; }
+        .achievements ul { list-style: none; padding-left: 0; }
+        .achievements li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--bg-shade1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .achievements li::before { content: "✓"; color: var(--accent-maroon); font-weight: bold; }
+
+        /* ── TIMELINE ── */
+        .timeline-vertical {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+        .timeline-vertical::before {
+            content: '';
+            position: absolute;
+            left: 8px; top: 0; bottom: 0;
+            width: 3px;
+            background: var(--accent-maroon);
+        }
+        .timeline-item { position: relative; margin-bottom: 1.8rem; padding-left: 1.8rem; }
+        .timeline-dot {
+            position: absolute;
+            left: -1rem; top: 0.2rem;
+            width: 14px; height: 14px;
+            background: var(--accent-maroon);
+            border-radius: 50%;
+            border: 2px solid var(--accent-white);
+            box-shadow: 0 0 0 2px var(--accent-maroon);
+        }
+        .timeline-year { font-weight: 700; color: var(--accent-maroon); font-size: 0.9rem; }
+        .timeline-title { font-weight: 700; margin: 0.3rem 0 0.2rem; color: var(--accent-dark); }
+        .timeline-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* ── CARDS ── */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .card {
+            background: var(--accent-white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border-top: 3px solid var(--accent-maroon);
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.1); }
+        .card-img {
+            height: 160px;
+            background: var(--bg-shade1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--text-muted);
+        }
+        .card-content { padding: 1.2rem; }
+        .card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--accent-dark); }
+        .card-date { font-size: 0.7rem; color: var(--accent-maroon); font-weight: 600; margin-bottom: 0.6rem; }
+        .card-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+
+        /* ── INSTAGRAM ── */
+        .insta-post-date { font-size: 10px; color: var(--text-muted); }
+        .follow-btn {
+            display: block;
+            background: var(--accent-maroon);
+            text-align: center;
+            margin: 0.5rem 1rem 1.2rem;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--accent-white);
+            transition: 0.2s;
+        }
+        .follow-btn:hover { background: #600000; transform: scale(1.01); }
+
+        /* ── ACTIVITY ── */
+        .timeline-list { display: flex; flex-direction: column; gap: 1rem; }
+        .activity-item {
+            background: var(--accent-white);
+            padding: 1rem 1.2rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--accent-maroon);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .activity-date { font-weight: 700; color: var(--accent-maroon); font-size: 0.8rem; }
+        .activity-text { font-size: 0.9rem; margin-top: 0.3rem; color: var(--text-muted); }
+
+        /* ── FOOTER ── */
+        footer { background: var(--accent-dark); color: var(--bg-shade1); padding: 2rem 1rem 1rem; margin-top: 3rem; }
+        .footer-content { max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+        .footer-section { flex: 1; min-width: 180px; }
+        .footer-section ul { list-style: none; margin-top: 0.5rem; }
+        .footer-section li { margin: 0.4rem 0; }
+        .footer-section a { color: #e8c4a0; text-decoration: none; }
+        .footer-section h4 { color: var(--accent-white); }
+        .footer-bottom { text-align: center; padding-top: 1.2rem; font-size: 0.75rem; border-top: 1px solid #3a4b5a; margin-top: 1.5rem; color: var(--bg-shade2); }
+
+        /* ── WHATSAPP ── */
+        .whatsapp-float {
+            position: fixed; bottom: 25px; right: 25px;
+            background: #25D366; width: 54px; height: 54px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 24px;
+            text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 99;
+        }
+        .tooltip {
+            position: absolute; right: 68px; background: var(--accent-dark);
+            color: white; font-size: 11px; padding: 4px 10px;
+            border-radius: 30px; white-space: nowrap; opacity: 0;
+            transition: 0.2s; pointer-events: none;
+        }
+        .whatsapp-float:hover .tooltip { opacity: 1; }
+
+        /* ── LANG ── */
+        [data-lang="mr"] .english-only { display: none; }
+        [data-lang="en"] .marathi-only { display: none; }
+
+        @media (max-width: 780px) {
+            .section-title { font-size: 1.3rem; }
+            .hero-content h1 { font-size: 1.3rem; }
+            .portrait-circle { width: 100px; height: 100px; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .gazette-title-left, .gazette-title-right { font-size: 1.8rem; }
+            .gazette-subtitle-en { font-size: 1rem; }
+            .footer-content { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body data-lang="mr">
+
+<!-- ══════════════════════════════════════
+     GAZETTE HEADER
+══════════════════════════════════════ -->
+<header class="gazette-header">
+    <div class="gazette-top-line"></div>
+    <div class="gazette-inner">
+        <div class="gazette-emblem-row">
+            <div class="gazette-title-left">
+                <span class="marathi-only">अ‍ॅड. हर्षली</span>
+                <span class="english-only">Adv. Harshali</span>
+            </div>
+            <svg class="gazette-emblem-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Emblem">
+                <rect x="20" y="88" width="60" height="6" rx="2" fill="#1A1A1A"/>
+                <rect x="43" y="28" width="14" height="62" rx="2" fill="#1A1A1A"/>
+                <ellipse cx="50" cy="28" rx="18" ry="5" fill="#1A1A1A"/>
+                <path d="M32 28 Q28 20 35 16 Q42 12 50 14 Q58 12 65 16 Q72 20 68 28" fill="none" stroke="#1A1A1A" stroke-width="2.5"/>
+                <circle cx="50" cy="14" r="9" fill="none" stroke="#800000" stroke-width="2"/>
+                <line x1="50" y1="5" x2="50" y2="23" stroke="#800000" stroke-width="1"/>
+                <line x1="41" y1="14" x2="59" y2="14" stroke="#800000" stroke-width="1"/>
+                <line x1="43.6" y1="7.6" x2="56.4" y2="20.4" stroke="#800000" stroke-width="1"/>
+                <line x1="56.4" y1="7.6" x2="43.6" y2="20.4" stroke="#800000" stroke-width="1"/>
+                <circle cx="50" cy="5" r="3" fill="#800000"/>
+                <rect x="41" y="50" width="18" height="2" rx="1" fill="#545454"/>
+                <rect x="41" y="60" width="18" height="2" rx="1" fill="#545454"/>
+                <rect x="41" y="70" width="18" height="2" rx="1" fill="#545454"/>
+            </svg>
+            <div class="gazette-title-right">
+                <span class="marathi-only">चौधरी | केडीएमसी</span>
+                <span class="english-only">Chaudhary | KDMC</span>
+            </div>
+        </div>
+        <hr class="gazette-rule">
+        <div class="gazette-subtitle-en">
+            <span class="english-only">The Official Portal of Mayor, Kalyan-Dombivli</span>
+            <span class="marathi-only">महापौर, कल्याण-डोंबिवली — अधिकृत पोर्टल</span>
+        </div>
+        <div class="gazette-weekly">विकास • Development • प्रशासन • Governance</div>
+        <div class="gazette-authority english-only">PUBLISHED BY AUTHORITY OF KDMC</div>
+        <div class="gazette-authority marathi-only">केडीएमसी प्राधिकाराने प्रकाशित</div>
+        <div class="gazette-info-row">
+            <span class="english-only">No. 1] &nbsp; Kalyan West, Saturday, 2026 (KDMC)</span>
+            <span class="marathi-only">क्र. १] &nbsp; कल्याण पश्चिम, शनिवार, २०२६ (केडीएमसी)</span>
+            <span class="english-only">MAYOR, KDMC — KALYAN-DOMBIVLI MUNICIPAL CORPORATION</span>
+            <span class="marathi-only">महापौर, केडीएमसी — कल्याण-डोंबिवली महानगरपालिका</span>
+        </div>
+    </div>
+    <div class="gazette-bottom-line"></div>
+</header>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <span class="english-only">Adv. Harshali V. Chaudhary</span>
+            <span class="marathi-only">अ‍ॅड. हर्षली व्ही. चौधरी</span>
+            <span class="mayor-badge english-only">Mayor, KDMC</span>
+            <span class="mayor-badge marathi-only">महापौर, केडीएमसी</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="english-only">Development</a><a href="index.html" class="marathi-only">विकास</a></li>
+            <li><a href="about.html" class="active english-only">About & Updates</a><a href="about.html" class="active marathi-only">माहिती व अपडेट्स</a></li>
+            <li><a href="vision.html" class="english-only">Vision 2030</a><a href="vision.html" class="marathi-only">व्हिजन २०३०</a></li>
+        </ul>
+        <button class="lang-toggle" id="langToggleBtn">English / मराठी</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero-small">
+    <div class="hero-content">
+
+</section>
+
+<div class="container">
+
+    <!-- ══════════════════════════════════════
+         BIOGRAPHY — Photo Left, Text Right
+    ══════════════════════════════════════ -->
+    <div class="bio-section">
+        <!-- LEFT: Photo -->
+        <div class="bio-photo-side">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=800&fit=crop&crop=top" alt="Adv. Harshali Vijay Chaudhary">
+            <div class="bio-photo-overlay">
+                <div class="bio-photo-label english-only">Mayor · KDMC · 2026</div>
+                <div class="bio-photo-label marathi-only">महापौर · केडीएमसी · २०२६</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Biography Text in Courier Prime -->
+        <div class="bio-text-side">
+            <!-- English -->
+            <div class="english-only">
+                <div class="bio-heading">
+                    Leadership<br>Philosophy
+                    <span></span>
+                </div>
+                <p class="bio-para"><strong>Adv. Harshali Vijay Chaudhary</strong> is the Mayor of the Kalyan-Dombivli Municipal Corporation (KDMC). A lawyer by profession and a second-term corporator from Atali Ward No. 3B, she was elected unopposed as Mayor in February 2026 after the return of elected civic governance in KDMC following nearly six years of administrative rule.</p>
+                <p class="bio-para">She completed her BMS, LLB, and LLM education and has actively worked on citizen welfare, civic infrastructure, sanitation, women empowerment, and urban modernization initiatives in Kalyan-Dombivli.</p>
+                <div class="bio-mission-label">Mission Statement</div>
+                <p class="bio-mission-text">To make Kalyan-Dombivli a clean, green, digitally empowered, and infrastructure-ready smart city with citizen-first governance.</p>
+            </div>
+
+            <!-- Marathi -->
+            <div class="marathi-only">
+                <div class="bio-heading">
+                    नेतृत्व<br>तत्त्वज्ञान
+                    <span></span>
+                </div>
+                <p class="bio-para"><strong>अ‍ॅड. हर्षली विजय चौधरी</strong> या कल्याण-डोंबिवली महानगरपालिकेच्या महापौर आहेत. त्या वकील आणि आटाळी वॉर्ड क्र. ३बी मधून दुसऱ्यांदा नगरसेविका म्हणून निवडून आल्या आहेत. फेब्रुवारी २०२६ मध्ये जवळपास सहा वर्षांच्या प्रशासकीय कालावधीनंतर निवडून आलेल्या नागरी प्रशासनाच्या परतीनंतर त्या बिनविरोध महापौर झाल्या.</p>
+                <p class="bio-para">त्यांनी BMS, LLB, LLM पूर्ण केले आहे आणि कल्याण-डोंबिवलीमध्ये नागरिक कल्याण, पायाभूत सुविधा, स्वच्छता, महिला सक्षमीकरण आणि शहरी आधुनिकीकरणावर सक्रियपणे काम केले आहे.</p>
+                <div class="bio-mission-label">मिशन विधान</div>
+                <p class="bio-mission-text">कल्याण-डोंबिवलीला स्वच्छ, हरित, डिजिटल आणि स्मार्ट शहर बनवणे, नागरिक-प्रथम प्रशासनासह.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Achievements -->
+    <div class="achievements">
+        <h3 class="english-only">Key Achievements</h3>
+        <h3 class="marathi-only">प्रमुख कामगिरी</h3>
+        <ul>
+            <li class="english-only">Elected unopposed as Mayor on February 3, 2026</li>
+            <li class="marathi-only">३ फेब्रुवारी २०२६ रोजी बिनविरोध महापौर म्हणून निवड</li>
+            <li class="english-only">Secured special grant of ₹18 crore from Chief Minister's Office</li>
+            <li class="marathi-only">मुख्यमंत्री कार्यालयाकडून ₹१८ कोटींचा विशेष निधी मिळवला</li>
+            <li class="english-only">Completed 15-year stalled railway bridge over Ulhas River at Ambivli</li>
+            <li class="marathi-only">अंबिवली येथे १५ वर्षांपासून अडकलेला उल्हास नदीवरील रेल्वे पूल पूर्ण केला</li>
+            <li class="english-only">Received 'Ideal Corporator Award' for outstanding public service</li>
+            <li class="marathi-only">उत्कृष्ट सार्वजनिक सेवेसाठी 'आदर्श नगरसेवक पुरस्कार' प्राप्त</li>
+        </ul>
+    </div>
+
+    <!-- Timeline Section -->
+    <h2 class="section-title english-only">Journey & Timeline</h2>
+    <h2 class="section-title marathi-only">प्रवास आणि टाइमलाइन</h2>
+    <div class="timeline-vertical" id="timelineContainer"></div>
+
+    <!-- Live News Updates -->
+    <h2 class="section-title english-only">Live News & Updates</h2>
+    <h2 class="section-title marathi-only">ताज्या बातम्या आणि अपडेट्स</h2>
+    <div class="grid-3" id="newsGrid"></div>
+
+    <!-- Social Media -->
+    <h2 class="section-title english-only">Social Media Presence</h2>
+    <h2 class="section-title marathi-only">सोशल मीडिया उपस्थिती</h2>
+
+    <div style="width:100%;font-family:sans-serif;">
+        <div style="background:#fff;border:1px solid #D1CDC0;border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;">
+            <div style="width:48px;height:48px;border-radius:50%;background:#800000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:600;flex-shrink:0;">HT</div>
+            <div>
+                <p style="margin:0 0 2px;font-weight:600;font-size:14px;">Adv. Harshali Thavil</p>
+                <p style="margin:0 0 5px;font-size:12px;color:#545454;">@adv.harshali_thavil</p>
+                <a href="https://www.instagram.com/adv.harshali_thavil/" target="_blank" style="background:#800000;color:#fff;font-size:11px;padding:3px 12px;border-radius:20px;text-decoration:none;font-weight:600;">Follow</a>
+            </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+            <!-- Post 1 -->
+            <div style="background:#fff;border:1px solid #EBE7D9;border-top:3px solid #800000;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 10px 8px;">
+                    <div style="width:26px;height:26px;border-radius:50%;background:#800000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600;flex-shrink:0;">HT</div>
+                    <div style="overflow:hidden;">
+                        <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">adv.harshali_thavil</div>
+                        <div style="font-size:10px;color:#545454;">Mar 2026</div>
+                    </div>
+                </div>
+                <div style="width:100%;aspect-ratio:4/5;background:#EBE7D9;display:flex;align-items:center;justify-content:center;font-size:52px;">🏛️</div>
+                <div style="display:flex;gap:10px;padding:8px 10px 4px;font-size:16px;">🤍 💬 ➤ <span style="margin-left:auto;">🔖</span></div>
+                <div style="font-size:11px;font-weight:600;padding:0 10px 3px;">1,284 likes</div>
+                <div style="font-size:11px;padding:0 10px 3px;line-height:1.5;flex:1;"><strong>adv.harshali_thavil</strong> Inauguration of the new flyover at Kalyan Station area.</div>
+                <div style="font-size:10px;color:#800000;padding:0 10px 3px;">#KDMC #Kalyan #Development</div>
+                <div style="font-size:10px;color:#545454;padding:2px 10px 10px;">March 15, 2026</div>
+            </div>
+            <!-- Post 2 -->
+            <div style="background:#fff;border:1px solid #EBE7D9;border-top:3px solid #800000;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 10px 8px;">
+                    <div style="width:26px;height:26px;border-radius:50%;background:#800000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600;flex-shrink:0;">HT</div>
+                    <div style="overflow:hidden;">
+                        <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">adv.harshali_thavil</div>
+                        <div style="font-size:10px;color:#545454;">Feb 2026</div>
+                    </div>
+                </div>
+                <div style="width:100%;aspect-ratio:4/5;background:#EBE7D9;display:flex;align-items:center;justify-content:center;font-size:52px;">💧</div>
+                <div style="display:flex;gap:10px;padding:8px 10px 4px;font-size:16px;">🤍 💬 ➤ <span style="margin-left:auto;">🔖</span></div>
+                <div style="font-size:11px;font-weight:600;padding:0 10px 3px;">976 likes</div>
+                <div style="font-size:11px;padding:0 10px 3px;line-height:1.5;flex:1;"><strong>adv.harshali_thavil</strong> Water supply review meeting for 27 villages under KDMC.</div>
+                <div style="font-size:10px;color:#800000;padding:0 10px 3px;">#WaterForAll #27Villages #KDMC</div>
+                <div style="font-size:10px;color:#545454;padding:2px 10px 10px;">February 28, 2026</div>
+            </div>
+            <!-- Post 3 -->
+            <div style="background:#fff;border:1px solid #EBE7D9;border-top:3px solid #800000;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 10px 8px;">
+                    <div style="width:26px;height:26px;border-radius:50%;background:#800000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600;flex-shrink:0;">HT</div>
+                    <div style="overflow:hidden;">
+                        <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">adv.harshali_thavil</div>
+                        <div style="font-size:10px;color:#545454;">Jan 2026</div>
+                    </div>
+                </div>
+                <div style="width:100%;aspect-ratio:4/5;background:#EBE7D9;display:flex;align-items:center;justify-content:center;font-size:52px;">🤝</div>
+                <div style="display:flex;gap:10px;padding:8px 10px 4px;font-size:16px;">🤍 💬 ➤ <span style="margin-left:auto;">🔖</span></div>
+                <div style="font-size:11px;font-weight:600;padding:0 10px 3px;">1,102 likes</div>
+                <div style="font-size:11px;padding:0 10px 3px;line-height:1.5;flex:1;"><strong>adv.harshali_thavil</strong> Citizen grievance redressal camp at Atali Ward.</div>
+                <div style="font-size:10px;color:#800000;padding:0 10px 3px;">#JanSeva #AtaliWard #KDMC</div>
+                <div style="font-size:10px;color:#545454;padding:2px 10px 10px;">January 20, 2026</div>
+            </div>
+        </div>
+        <div style="text-align:center;padding:12px 0 4px;">
+            <a href="https://www.instagram.com/adv.harshali_thavil/" target="_blank" style="color:#800000;text-decoration:none;font-size:13px;">📱 View all posts on Instagram</a>
+        </div>
+    </div>
+
+    <!-- Latest Activities Timeline -->
+    <h2 class="section-title english-only">Latest Activities</h2>
+    <h2 class="section-title marathi-only">अलीकडील क्रियाकलाप</h2>
+    <div id="activityTimeline" class="timeline-list"></div>
+
+    <!-- Photo Gallery -->
+    <h2 class="section-title english-only">Photo Gallery</h2>
+    <h2 class="section-title marathi-only">फोटो गॅलरी</h2>
+    <div class="grid-3" id="galleryGrid"></div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4 class="english-only">Adv. Harshali Vijay Chaudhary</h4>
+            <h4 class="marathi-only">अ‍ॅड. हर्षली विजय चौधरी</h4>
+            <p class="english-only">Mayor, Kalyan-Dombivli Municipal Corporation</p>
+            <p class="marathi-only">महापौर, कल्याण-डोंबिवली महानगरपालिका</p>
+            <p>KDMC Headquarters, Kalyan West - 421301</p>
+            <p>mayor@kdmc.gov.in</p>
+        </div>
+        <div class="footer-section">
+            <h4 class="english-only">Quick Links</h4>
+            <h4 class="marathi-only">द्रुत दुवे</h4>
+            <ul>
+                <li><a href="index.html" class="english-only">Development Works</a><a href="index.html" class="marathi-only">विकासकामे</a></li>
+                <li><a href="about.html" class="english-only">About & Updates</a><a href="about.html" class="marathi-only">माहिती व अपडेट्स</a></li>
+                <li><a href="vision.html" class="english-only">Vision 2030</a><a href="vision.html" class="marathi-only">व्हिजन २०३०</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4 class="english-only">Governance Focus</h4>
+            <h4 class="marathi-only">प्रशासनाचा केंद्रबिंदू</h4>
+            <p>Citizen Welfare • Transparency • Smart Governance</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Adv. Harshali Vijay Chaudhary | Mayor, KDMC</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/919819930933?text=नागरी%20तक्रार" class="whatsapp-float" target="_blank">
+    <span class="tooltip english-only">Report Civic Complaint</span>
+    <span class="tooltip marathi-only">नागरी तक्रार नोंदवा</span>
+    &#9742;
+</a>
+
+<script>
+    const timelineData = [
+        { year: "Feb 2026", titleEn: "Elected as Mayor Unopposed", titleMr: "बिनविरोध महापौर म्हणून निवड", descEn: "Sworn in as Mayor of KDMC after historic civic elections.", descMr: "ऐतिहासिक निवडणुकीनंतर केडीएमसीच्या महापौर म्हणून शपथ." },
+        { year: "Jan 2026", titleEn: "₹18 Cr Grant Sanctioned", titleMr: "₹१८ कोटींचा निधी मंजूर", descEn: "Secured special grant from CMO for infrastructure.", descMr: "पायाभूत सुविधांसाठी मुख्यमंत्री कार्यालयाकडून निधी मिळवला." },
+        { year: "Dec 2025", titleEn: "Ambivli Bridge Completion", titleMr: "अंबिवली पूल पूर्ण", descEn: "Completed 15-year stalled railway overbridge.", descMr: "१५ वर्षांपासून अडकलेला रेल्वे ओव्हरब्रिज पूर्ण केला." }
+    ];
+    const timelineContainer = document.getElementById('timelineContainer');
+    function renderTimeline(lang) {
+        timelineContainer.innerHTML = '';
+        timelineData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'timeline-item';
+            div.innerHTML = `<div class="timeline-dot"></div><div class="timeline-year">${item.year}</div><div class="timeline-title">${lang === 'en' ? item.titleEn : item.titleMr}</div><div class="timeline-desc">${lang === 'en' ? item.descEn : item.descMr}</div>`;
+            timelineContainer.appendChild(div);
+        });
+    }
+
+    const newsData = [
+        { titleEn: "Smart City Project Launched", titleMr: "स्मार्ट सिटी प्रकल्प सुरू", date: "Mar 2026", descEn: "AI-based traffic management system inaugurated.", descMr: "AI-आधारित वाहतूक व्यवस्थेचे उद्घाटन." },
+        { titleEn: "Water Security Mission", titleMr: "जल सुरक्षा मिशन", date: "Feb 2026", descEn: "₹357 Cr project for 27 villages approved.", descMr: "२७ गावांसाठी ₹३५७ कोटीचा प्रकल्प मंजूर." }
+    ];
+    const newsGrid = document.getElementById('newsGrid');
+    function renderNews(lang) {
+        newsGrid.innerHTML = '';
+        newsData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<div class="card-img">📰</div><div class="card-content"><div class="card-title">${lang === 'en' ? item.titleEn : item.titleMr}</div><div class="card-date">${item.date}</div><div class="card-desc">${lang === 'en' ? item.descEn : item.descMr}</div></div>`;
+            newsGrid.appendChild(card);
+        });
+    }
+
+    const activities = [
+        { date: "March 15, 2026", textEn: "Inaugurated new flyover project at Kalyan Station.", textMr: "कल्याण स्टेशन येथे नवीन उड्डाणपूल प्रकल्पाचे उद्घाटन." },
+        { date: "March 10, 2026", textEn: "Chaired ward committee meeting for road repairs.", textMr: "रस्ते दुरुस्तीसाठी वॉर्ड समिती बैठकीचे अध्यक्षस्थान." }
+    ];
+    const activityTimeline = document.getElementById('activityTimeline');
+    function renderActivities(lang) {
+        activityTimeline.innerHTML = '';
+        activities.forEach(act => {
+            const div = document.createElement('div');
+            div.className = 'activity-item';
+            div.innerHTML = `<div class="activity-date">${act.date}</div><div class="activity-text">${lang === 'en' ? act.textEn : act.textMr}</div>`;
+            activityTimeline.appendChild(div);
+        });
+    }
+
+    const galleryItems = [
+        { emoji: "🏗️", captionEn: "Inspection of SATIS project", captionMr: "SATIS प्रकल्पाची पाहणी" },
+        { emoji: "💧", captionEn: "Water supply review meeting", captionMr: "जलपुरवठा आढावा बैठक" },
+        { emoji: "🌿", captionEn: "Tree plantation drive", captionMr: "वृक्षारोपण मोहीम" }
+    ];
+    const galleryGrid = document.getElementById('galleryGrid');
+    function renderGallery(lang) {
+        galleryGrid.innerHTML = '';
+        galleryItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<div class="card-img" style="font-size:3rem;">${item.emoji}</div><div class="card-content"><div class="card-title">${lang === 'en' ? item.captionEn : item.captionMr}</div></div>`;
+            galleryGrid.appendChild(card);
+        });
+    }
+
+    let currentLang = 'mr';
+    function setLanguage(lang) {
+        document.body.setAttribute('data-lang', lang);
+        currentLang = lang;
+        localStorage.setItem('aboutLang', lang);
+        const toggleBtn = document.getElementById('langToggleBtn');
+        if (toggleBtn) toggleBtn.innerText = lang === 'mr' ? 'English / मराठी' : 'मराठी / English';
+        renderTimeline(lang);
+        renderNews(lang);
+        renderActivities(lang);
+        renderGallery(lang);
+    }
+    document.getElementById('langToggleBtn')?.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'mr' : 'en'));
+
+    // Default: always Marathi on first load
+    const saved = localStorage.getItem('aboutLang');
+    setLanguage((saved === 'en' || saved === 'mr') ? saved : 'mr');
+
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => document.getElementById('navLinks').classList.toggle('show'));
+</script>
+</body>
+</html>
